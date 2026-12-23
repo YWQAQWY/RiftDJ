@@ -57,13 +57,13 @@ class LibraryHTTPTests(unittest.TestCase):
         self.assertEqual(self.app.snapshot()["playlists"]["death"]["tracks"], [])
 
     def test_cross_origin_import_rejected(self):
-        status, _ = self.request("/api/library/import?scene=bp", self.audio,
+        status, _ = self.request("/api/library/import?scene=bp", self.audio[:32],
                                   {"Origin": "https://example.com", "X-Audio-Filename": "test.wav", "X-Audio-Duration": "17"})
         self.assertEqual(status, 403)
         self.assertFalse((self.root / "music/user").exists())
 
     def test_unknown_scene_rejected_without_files(self):
-        status, raw = self.request("/api/library/import?scene=unknown", self.audio,
+        status, raw = self.request("/api/library/import?scene=unknown", self.audio[:32],
                                     {"X-Audio-Filename": "test.wav", "X-Audio-Duration": "17"})
         self.assertEqual(status, 400)
         self.assertIn("未知配乐场景", json.loads(raw)["error"])

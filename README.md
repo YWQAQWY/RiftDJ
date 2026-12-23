@@ -1,34 +1,22 @@
 # RiftDJ · 峡谷配乐师
 
-当前版本 **0.3.0**：BP 和真实对局自动接入、独立配乐播放器、事件与选曲原因面板、按场景自定义的本地曲库，以及可选音乐情绪模型。
+**0.4.0-beta.1** · 根据英雄联盟 BP、对局阶段及事件自动匹配本地音乐的 Windows 桌面配乐助手。支持自定义场景曲库、事件和选曲原因展示，以及可选的机器学习音乐情绪分析。
 
-选曲采用可解释规则，附带 9 段程序合成的原创循环配乐。音乐情绪模型已在 DEAM 上完成训练与对照实验，本机可用 MERT 特征预测自定义音乐情绪；模型不可用时保留手工情绪值。Windows 源码包包含回归头，但仍需另行准备 MERT 权重、FFmpeg 和机器学习依赖。合成音乐和模拟事件不作为真实实验数据，真实国服对局仍待验收。
+> 目前为测试版：Windows 可执行程序已在 Wine 兼容环境中验证基础功能，但尚未在 Windows 国服客户端完成真实对局验收。模拟演示不能证明真实接入有效。
 
-## Windows 国服启动
+## 下载与使用
 
-1. 安装 **Python 3.10 或以上版本**。基础播放器不需要额外 Python 依赖、Node.js、付费 API 或 GPU；使用音乐情绪模型需另装机器学习依赖、MERT 和 FFmpeg。
-2. 把整个项目目录复制到运行国服 LOL 的 Windows 电脑，保留 `music`、`riftdj` 等子目录。
-3. 双击 `start_windows.cmd`，浏览器会打开 `http://127.0.0.1:8765`。命令行窗口保持开启。
-4. 点击 **开启配乐**，允许浏览器播放声音。默认音量为 40%。
-5. 保持 **真实接入** 模式，正常启动 LOL，进入英雄选择或训练模式 / 真实对局。两路连接分别显示状态，不依赖模拟按钮。
+1. 在本仓库的 **Releases** 页面下载 `RiftDJ-0.4.0-beta.1-windows-x64.zip`，完整解压到用户可写目录，例如 `文档\RiftDJ`。
+2. 双击解压目录中的 `RiftDJ.exe`。保持程序窗口打开，在自动打开的浏览器页面点击 **开启配乐**。基础功能无需安装 Python、Node.js 或 GPU。
+3. 选择 **模拟演示** 可以先试听；真实使用时切回 **真实接入**，打开英雄联盟国服并进入 BP 或对局。
+4. 如客户端未被自动发现，在页面设置中填写游戏安装目录或 `LeagueClient/lockfile` 路径。账号密码无需输入。
+5. 可在网页中导入本地音乐，并分别设置 BP、开场、击杀等场景的曲库。关闭网页或程序窗口会停止播放。
 
-也可在项目目录运行：
+可选：双击 `一键安装情绪模型.cmd`，下载模型和本地 CPU 推理环境。安装需要网络、约 1 GB 下载流量及额外磁盘空间，使用国内镜像并对部分资源提供官方源回退；具体耗时取决于网络。安装完成后刷新网页，导入音乐可后台分析情绪，也可以随时手动设置。**模型相关功能仅供非商业使用**，分发前还应核实相关派生模型的许可；详见 [第三方来源与使用条件](THIRD_PARTY_NOTICES.md)。
 
-```powershell
-py -3 run.py
-```
+解压目录中的 `music/user/` 和 `config.local.json` 保存个人曲库及配置。升级前请备份，并迁移至新版本的对应位置；不要把个人音乐或配置上传到公开仓库。模型安装在 `.ml-runtime/` 和 `models/MERT-v1-95M/`，不会修改系统 Python。
 
-程序会读取 Windows 客户端进程的标准命令行信息发现本机 LCU 端口，失败后检查安装目录中的 `lockfile`。认证信息仅用于访问本机，既不发送到面板，也不写入日志。若国服自动发现失败，点击面板右上角设置，填写实际的游戏目录或 lockfile 路径，例如：
-
-```text
-D:\WeGameApps\英雄联盟
-D:\WeGameApps\英雄联盟\LeagueClient
-D:\WeGameApps\英雄联盟\LeagueClient\lockfile
-```
-
-支持含中文和空格的目录。优先使用自动发现；不需要提供账号密码。目录只保存在本机 `config.local.json`。
-
-Linux 可运行面板和模拟模式，但本机没有 Windows 国服客户端时，不能完成国服真实连接验证。
+真实连接使用本机客户端接口，不读取游戏账号密码；客户端接口不是稳定的第三方公共接口，可能随客户端更新而变化。详细步骤与边界见 [Windows 国服验收](WINDOWS_验收.md) 和发行包内的 [使用说明](发行版使用说明.md)。
 
 ## 已实现的行为
 
@@ -71,7 +59,7 @@ python run.py --demo
 
 ## 国服连接诊断
 
-在 LOL 客户端开启时执行一次；再进入游戏执行一次：
+源码环境中，在 LOL 客户端开启时执行一次；再进入游戏执行一次：
 
 ```powershell
 py -3 scripts\diagnose.py
@@ -133,7 +121,21 @@ py -3 scripts\diagnose.py --install-dir "D:\WeGameApps\英雄联盟"
 python scripts/generate_music.py
 ```
 
-## 开发与验证
+## 从源码开发与构建
+
+源码运行需要 Python 3.10 或以上版本。Windows 用户可双击 `start_windows.cmd`，或运行 `py -3 run.py`；Linux 可运行网页与模拟模式。源码仓库中小型训练回归头位于 `release_assets/emotion_head.npz`，手动运行情绪分析时须将其复制到 `models/emotion_head.npz` 并按 [ML_README.md](ML_README.md) 安装依赖。Windows 发行包会自动放置回归头。
+
+在 Windows x64 和 Python 3.11 下构建发行包：
+
+```powershell
+py -3.11 -m pip install pyinstaller==6.11.1 pyinstaller-hooks-contrib==2026.11
+py -3.11 scripts\build_windows.py
+py -3.11 scripts\smoke_windows_release.py
+```
+
+发行物及 SHA-256 校验文件在 `dist/`。`.github/workflows/windows-release.yml` 会在推送到 main 或提交 PR 时构建并测试；推送 `v` 开头的标签会在测试通过后自动创建 GitHub 预发布，上传 ZIP 和校验文件。请让标签与 `riftdj/__init__.py` 中的版本一致，并先在 GitHub 仓库设置中允许 Actions 创建 Release。也可运行 `python scripts/build_release.py` 生成不含个人曲库和模型权重的源码 ZIP。
+
+## 开发验证
 
 运行测试仅使用 Python 标准库；4 项 HTTPS 测试需要系统提供 `openssl`，否则明确跳过。
 
@@ -179,8 +181,6 @@ tests/                      规则、接入、HTTPS 与本地 HTTP 测试
 - [Riot Live Client Data API 与 LCU 说明](https://developer.riotgames.com/docs/lol)：接口与事件字段参考。
 - [官方事件示例](https://static.developer.riotgames.com/docs/lol/liveclientdata_events.json)。
 - 公开 Riot 根证书提取自 `@hasagi/core@0.10.2` 的 `riot-games-certificate.js`；上游项目 [hasagi-core](https://github.com/dysolix/hasagi-core)，MIT 许可随附于 `riftdj/certs/HASAGI-LICENSE.txt`。未引用其运行时代码。
-- 本项目代码使用 MIT 许可；附带程序合成 WAV 按 CC0-1.0 提供，不包含英雄联盟原声、英雄语音或其他商业歌曲。
+- 本项目代码使用 MIT 许可；附带程序合成 WAV 按 CC0-1.0 提供，不包含英雄联盟原声、英雄语音或其他商业歌曲。模型及其数据来源有独立限制，详见 [第三方来源与使用条件](THIRD_PARTY_NOTICES.md)。
 
 RiftDJ is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
-# RiftDJ
-# RiftDJ
