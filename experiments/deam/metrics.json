@@ -1,0 +1,341 @@
+{
+  "split_counts": {
+    "train": 1261,
+    "val": 270,
+    "test": 271
+  },
+  "chosen_by_validation": {
+    "model": "mert_ridge",
+    "alpha": 1000.0,
+    "val_mae": 0.11974681913852692
+  },
+  "selection_protocol_note": "MERT ridge was added to deployment candidates after initial test results were observed; selected-model test score is not an independently blinded estimate.",
+  "labels": "valence=(DEAM-5)/4; arousal=(DEAM-1)/8",
+  "test_metrics_not_clipped": true,
+  "runs": [
+    {
+      "name": "train_mean",
+      "config": {},
+      "val": {
+        "valence": {
+          "mae": 0.2286716252565384,
+          "rmse": 0.28484055399894714,
+          "pearson": null,
+          "mae_deam_scale": 0.9146865010261536
+        },
+        "arousal": {
+          "mae": 0.13002701103687286,
+          "rmse": 0.15430490672588348,
+          "pearson": null,
+          "mae_deam_scale": 1.040216088294983
+        }
+      },
+      "test": {
+        "valence": {
+          "mae": 0.2529732584953308,
+          "rmse": 0.3018052577972412,
+          "pearson": null,
+          "mae_deam_scale": 1.0118930339813232
+        },
+        "arousal": {
+          "mae": 0.14166933298110962,
+          "rmse": 0.16724973917007446,
+          "pearson": null,
+          "mae_deam_scale": 1.133354663848877
+        }
+      }
+    },
+    {
+      "name": "handcrafted_ridge",
+      "config": {
+        "alpha": 0.1,
+        "val_mae": 0.13547953963279724
+      },
+      "val": {
+        "valence": {
+          "mae": 0.1776653528213501,
+          "rmse": 0.22528794407844543,
+          "pearson": 0.6132531631887318,
+          "mae_deam_scale": 0.7106614112854004
+        },
+        "arousal": {
+          "mae": 0.09329373389482498,
+          "rmse": 0.1183784082531929,
+          "pearson": 0.6427756596942916,
+          "mae_deam_scale": 0.7463498711585999
+        }
+      },
+      "test": {
+        "valence": {
+          "mae": 0.19387057423591614,
+          "rmse": 0.23681016266345978,
+          "pearson": 0.6225310978081465,
+          "mae_deam_scale": 0.7754822969436646
+        },
+        "arousal": {
+          "mae": 0.10095518082380295,
+          "rmse": 0.12663501501083374,
+          "pearson": 0.6531711285179024,
+          "mae_deam_scale": 0.8076414465904236
+        }
+      }
+    },
+    {
+      "name": "mert_ridge",
+      "config": {
+        "alpha": 1000.0,
+        "val_mae": 0.11974681913852692
+      },
+      "val": {
+        "valence": {
+          "mae": 0.15900743007659912,
+          "rmse": 0.2031465470790863,
+          "pearson": 0.7040402980457645,
+          "mae_deam_scale": 0.6360297203063965
+        },
+        "arousal": {
+          "mae": 0.08048620820045471,
+          "rmse": 0.1026294007897377,
+          "pearson": 0.7506295654973967,
+          "mae_deam_scale": 0.6438896656036377
+        }
+      },
+      "test": {
+        "valence": {
+          "mae": 0.16376590728759766,
+          "rmse": 0.1989194005727768,
+          "pearson": 0.7578204992966795,
+          "mae_deam_scale": 0.6550636291503906
+        },
+        "arousal": {
+          "mae": 0.09501691907644272,
+          "rmse": 0.11743076145648956,
+          "pearson": 0.7116486434077236,
+          "mae_deam_scale": 0.7601353526115417
+        }
+      }
+    },
+    {
+      "name": "mert_mlp",
+      "config": {
+        "seed": 11,
+        "weighted": false,
+        "best_epoch": 24,
+        "val_mae": 0.130643829703331
+      },
+      "val": {
+        "valence": {
+          "mae": 0.16459907591342926,
+          "rmse": 0.21456998586654663,
+          "pearson": 0.676331478566993,
+          "mae_deam_scale": 0.658396303653717
+        },
+        "arousal": {
+          "mae": 0.09668860584497452,
+          "rmse": 0.12109994143247604,
+          "pearson": 0.6777243315131808,
+          "mae_deam_scale": 0.7735088467597961
+        }
+      },
+      "test": {
+        "valence": {
+          "mae": 0.1908646821975708,
+          "rmse": 0.2322653830051422,
+          "pearson": 0.6605337294798923,
+          "mae_deam_scale": 0.7634587287902832
+        },
+        "arousal": {
+          "mae": 0.11248735338449478,
+          "rmse": 0.14120431244373322,
+          "pearson": 0.5941174224850435,
+          "mae_deam_scale": 0.8998988270759583
+        }
+      }
+    },
+    {
+      "name": "mert_mlp",
+      "config": {
+        "seed": 42,
+        "weighted": false,
+        "best_epoch": 36,
+        "val_mae": 0.13309483230113983
+      },
+      "val": {
+        "valence": {
+          "mae": 0.16899141669273376,
+          "rmse": 0.21422681212425232,
+          "pearson": 0.6766814178820489,
+          "mae_deam_scale": 0.6759656667709351
+        },
+        "arousal": {
+          "mae": 0.0971982553601265,
+          "rmse": 0.12391769140958786,
+          "pearson": 0.643261773091819,
+          "mae_deam_scale": 0.777586042881012
+        }
+      },
+      "test": {
+        "valence": {
+          "mae": 0.1835608184337616,
+          "rmse": 0.227641299366951,
+          "pearson": 0.6709959792214267,
+          "mae_deam_scale": 0.7342432737350464
+        },
+        "arousal": {
+          "mae": 0.11042578518390656,
+          "rmse": 0.13810499012470245,
+          "pearson": 0.6141794172442138,
+          "mae_deam_scale": 0.8834062814712524
+        }
+      }
+    },
+    {
+      "name": "mert_mlp",
+      "config": {
+        "seed": 123,
+        "weighted": false,
+        "best_epoch": 22,
+        "val_mae": 0.1339205950498581
+      },
+      "val": {
+        "valence": {
+          "mae": 0.16818180680274963,
+          "rmse": 0.21888567507266998,
+          "pearson": 0.6603409819713487,
+          "mae_deam_scale": 0.6727272272109985
+        },
+        "arousal": {
+          "mae": 0.09965939074754715,
+          "rmse": 0.1259910762310028,
+          "pearson": 0.6348194444148809,
+          "mae_deam_scale": 0.7972751259803772
+        }
+      },
+      "test": {
+        "valence": {
+          "mae": 0.18752510845661163,
+          "rmse": 0.22745028138160706,
+          "pearson": 0.6797597407959011,
+          "mae_deam_scale": 0.7501004338264465
+        },
+        "arousal": {
+          "mae": 0.11009567975997925,
+          "rmse": 0.14029277861118317,
+          "pearson": 0.6059843847799075,
+          "mae_deam_scale": 0.880765438079834
+        }
+      }
+    },
+    {
+      "name": "mert_mlp_weighted",
+      "config": {
+        "seed": 11,
+        "weighted": true,
+        "best_epoch": 28,
+        "val_mae": 0.13102968037128448
+      },
+      "val": {
+        "valence": {
+          "mae": 0.16581842303276062,
+          "rmse": 0.21330468356609344,
+          "pearson": 0.6863827541571319,
+          "mae_deam_scale": 0.6632736921310425
+        },
+        "arousal": {
+          "mae": 0.09624095261096954,
+          "rmse": 0.12146041542291641,
+          "pearson": 0.6793049860921988,
+          "mae_deam_scale": 0.7699276208877563
+        }
+      },
+      "test": {
+        "valence": {
+          "mae": 0.17863669991493225,
+          "rmse": 0.2232113629579544,
+          "pearson": 0.7008196635681861,
+          "mae_deam_scale": 0.714546799659729
+        },
+        "arousal": {
+          "mae": 0.11062884330749512,
+          "rmse": 0.13823385536670685,
+          "pearson": 0.6081723195595025,
+          "mae_deam_scale": 0.8850307464599609
+        }
+      }
+    },
+    {
+      "name": "mert_mlp_weighted",
+      "config": {
+        "seed": 42,
+        "weighted": true,
+        "best_epoch": 122,
+        "val_mae": 0.1286381632089615
+      },
+      "val": {
+        "valence": {
+          "mae": 0.17172646522521973,
+          "rmse": 0.21557819843292236,
+          "pearson": 0.6733199072388654,
+          "mae_deam_scale": 0.6869058609008789
+        },
+        "arousal": {
+          "mae": 0.08554983139038086,
+          "rmse": 0.11008219420909882,
+          "pearson": 0.7170875875280717,
+          "mae_deam_scale": 0.6843986511230469
+        }
+      },
+      "test": {
+        "valence": {
+          "mae": 0.17704951763153076,
+          "rmse": 0.219130277633667,
+          "pearson": 0.6997542417189443,
+          "mae_deam_scale": 0.708198070526123
+        },
+        "arousal": {
+          "mae": 0.10107988864183426,
+          "rmse": 0.12804879248142242,
+          "pearson": 0.6600313966946824,
+          "mae_deam_scale": 0.8086391091346741
+        }
+      }
+    },
+    {
+      "name": "mert_mlp_weighted",
+      "config": {
+        "seed": 123,
+        "weighted": true,
+        "best_epoch": 57,
+        "val_mae": 0.13199274241924286
+      },
+      "val": {
+        "valence": {
+          "mae": 0.17523157596588135,
+          "rmse": 0.22319357097148895,
+          "pearson": 0.6539495733798986,
+          "mae_deam_scale": 0.7009263038635254
+        },
+        "arousal": {
+          "mae": 0.08875391632318497,
+          "rmse": 0.11497385054826736,
+          "pearson": 0.6888953747533705,
+          "mae_deam_scale": 0.7100313305854797
+        }
+      },
+      "test": {
+        "valence": {
+          "mae": 0.18006198108196259,
+          "rmse": 0.21865789592266083,
+          "pearson": 0.6999414384131835,
+          "mae_deam_scale": 0.7202479243278503
+        },
+        "arousal": {
+          "mae": 0.11059025675058365,
+          "rmse": 0.13847656548023224,
+          "pearson": 0.6022953613901832,
+          "mae_deam_scale": 0.8847220540046692
+        }
+      }
+    }
+  ]
+}

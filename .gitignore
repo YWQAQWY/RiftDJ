@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.work/
+config.local.json
+artifacts/
+dist/
+.venv/
+music/user/
+# Data and locally downloaded pretrained model / derived artifacts
+data/
+models/
+ml_runs/
+.ml-venv/

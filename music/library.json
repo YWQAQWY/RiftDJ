@@ -1,0 +1,187 @@
+[
+  {
+    "id": "quiet",
+    "title": "启程之前",
+    "subtitle": "把喧嚣留在峡谷之外。",
+    "category": "CLIENT / AMBIENT",
+    "valence": 0.1,
+    "arousal": 0.18,
+    "bpm": 80,
+    "stages": [
+      "client",
+      "game"
+    ],
+    "tags": [
+      "氛围",
+      "低能量"
+    ],
+    "file": "quiet.wav",
+    "duration": 24.0,
+    "source": "RiftDJ procedural synthesis",
+    "emotion_source": "manual"
+  },
+  {
+    "id": "draft",
+    "title": "落子无声",
+    "subtitle": "每一次选择，都是故事的伏笔。",
+    "category": "DRAFT / STRATEGY",
+    "valence": 0.15,
+    "arousal": 0.58,
+    "bpm": 112,
+    "stages": [
+      "bp",
+      "game"
+    ],
+    "tags": [
+      "BP",
+      "蓄势"
+    ],
+    "file": "draft.wav",
+    "duration": 17.143,
+    "source": "RiftDJ procedural synthesis",
+    "emotion_source": "manual"
+  },
+  {
+    "id": "draft2",
+    "title": "星盘之上",
+    "subtitle": "在倒计时里，找到自己的节奏。",
+    "category": "DRAFT / MOMENTUM",
+    "valence": 0.3,
+    "arousal": 0.63,
+    "bpm": 112,
+    "stages": [
+      "bp",
+      "game"
+    ],
+    "tags": [
+      "BP",
+      "律动"
+    ],
+    "file": "draft2.wav",
+    "duration": 17.143,
+    "source": "RiftDJ procedural synthesis",
+    "emotion_source": "manual"
+  },
+  {
+    "id": "opening",
+    "title": "踏入峡谷",
+    "subtitle": "下一段故事，即将由你开启。",
+    "category": "RIFT / OPENING",
+    "valence": 0.5,
+    "arousal": 0.68,
+    "bpm": 120,
+    "stages": [
+      "game"
+    ],
+    "tags": [
+      "开场",
+      "明亮"
+    ],
+    "file": "opening.wav",
+    "duration": 16.0,
+    "source": "RiftDJ procedural synthesis",
+    "emotion_source": "manual"
+  },
+  {
+    "id": "calm",
+    "title": "河道微光",
+    "subtitle": "稳稳向前，风会带来答案。",
+    "category": "RIFT / EXPLORATION",
+    "valence": 0.25,
+    "arousal": 0.3,
+    "bpm": 96,
+    "stages": [
+      "game",
+      "client"
+    ],
+    "tags": [
+      "发育",
+      "舒缓"
+    ],
+    "file": "calm.wav",
+    "duration": 20.0,
+    "source": "RiftDJ procedural synthesis",
+    "emotion_source": "manual"
+  },
+  {
+    "id": "combat",
+    "title": "交锋回响",
+    "subtitle": "让每一个节拍，都落在此刻。",
+    "category": "RIFT / CONFLICT",
+    "valence": 0.15,
+    "arousal": 0.85,
+    "bpm": 128,
+    "stages": [
+      "game"
+    ],
+    "tags": [
+      "交锋",
+      "高能量"
+    ],
+    "file": "combat.wav",
+    "duration": 15.0,
+    "source": "RiftDJ procedural synthesis",
+    "emotion_source": "manual"
+  },
+  {
+    "id": "danger",
+    "title": "逆风之刃",
+    "subtitle": "在紧张的脉搏里，守住下一步。",
+    "category": "RIFT / TENSION",
+    "valence": -0.5,
+    "arousal": 0.9,
+    "bpm": 128,
+    "stages": [
+      "game"
+    ],
+    "tags": [
+      "紧张",
+      "低血量"
+    ],
+    "file": "danger.wav",
+    "duration": 15.0,
+    "source": "RiftDJ procedural synthesis",
+    "emotion_source": "manual"
+  },
+  {
+    "id": "triumph",
+    "title": "破晓时分",
+    "subtitle": "这一刻，值得被听见。",
+    "category": "RIFT / BREAKTHROUGH",
+    "valence": 0.8,
+    "arousal": 0.85,
+    "bpm": 120,
+    "stages": [
+      "game"
+    ],
+    "tags": [
+      "突破",
+      "积极"
+    ],
+    "file": "triumph.wav",
+    "duration": 16.0,
+    "source": "RiftDJ procedural synthesis",
+    "emotion_source": "manual"
+  },
+  {
+    "id": "rest",
+    "title": "重整旗鼓",
+    "subtitle": "短暂休整，为下一次出发。",
+    "category": "RIFT / RECOVERY",
+    "valence": -0.2,
+    "arousal": 0.22,
+    "bpm": 80,
+    "stages": [
+      "game",
+      "client"
+    ],
+    "tags": [
+      "休整",
+      "低能量"
+    ],
+    "file": "rest.wav",
+    "duration": 24.0,
+    "source": "RiftDJ procedural synthesis",
+    "emotion_source": "manual"
+  }
+]

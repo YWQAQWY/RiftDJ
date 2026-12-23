@@ -1,0 +1,6 @@
+# Install in a separate ML environment; base player remains standard-library only.
+numpy>=1.26,<2.0
+transformers==4.38.2
+safetensors>=0.4,<1
+huggingface-hub>=0.20,<1
+# Install torch separately using the official PyTorch selector for your GPU.
